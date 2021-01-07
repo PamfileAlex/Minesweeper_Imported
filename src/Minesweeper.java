@@ -2,6 +2,7 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.*;
 import java.util.*;
+import java.util.Timer;
 
 public class Minesweeper extends JPanel {
     private final ArrayList<ArrayList<Box>> matrix;
@@ -12,6 +13,8 @@ public class Minesweeper extends JPanel {
     private final int distance = 5;
     private int remainingFlags;
     private int flags;
+    private static int interval = 0;
+    private static Timer timer;
 
     static private final ArrayList<Difficulty> difficulties = new ArrayList<>(
             Arrays.asList(new Difficulty(9, 9, 10),
@@ -23,9 +26,9 @@ public class Minesweeper extends JPanel {
         selectDifficulty();
         matrix = new ArrayList<>(width);
         matrix.ensureCapacity(height);
-        for (int indexRows = 0; indexRows < height; indexRows++) {
+        for (int indexRows = 0; indexRows < height; ++indexRows) {
             matrix.add(new ArrayList<>(width));
-            for (int indexColumns = 0; indexColumns < width; indexColumns++) {
+            for (int indexColumns = 0; indexColumns < width; ++indexColumns) {
                 matrix.get(indexRows).add(new Box());
             }
         }
@@ -39,6 +42,20 @@ public class Minesweeper extends JPanel {
         reset.addActionListener(e -> {
             restart();
         });
+
+        Timer();
+    }
+
+    private void Timer() {
+        int delay = 1000;
+        int period = 1000;
+        timer = new Timer();
+        timer.scheduleAtFixedRate(new TimerTask() {
+            public void run() {
+                ++interval;
+                repaint();
+            }
+        }, delay, period);
     }
 
     private final MouseAdapter mouseAdapter = new MouseAdapter() {
@@ -52,12 +69,21 @@ public class Minesweeper extends JPanel {
             } else if (SwingUtilities.isRightMouseButton(mouseEvent)) {
                 rightMousePressed(position);
             }
+//            if (remainingFlags != 0) {
+//                return;
+//            }
+            if (checkForWin()) {
+                System.out.println("YOU WON");
+                removeMouseListener(mouseAdapter);
+                timer.cancel();
+                repaint();
+            }
         }
     };
 
     private void leftMousePressed(Position position) {
         Box box = matrix.get(position.getRow()).get(position.getColumn());
-        if(box.hasFlag()){
+        if (box.hasFlag()) {
             return;
         }
         if (box.hasMine()) {
@@ -76,7 +102,7 @@ public class Minesweeper extends JPanel {
             repaint();
             return;
         }
-        if (remainingFlags == 0) {
+        if (remainingFlags == 0 || box.isVisible()) {
             return;
         }
         box.setFlag(true);
@@ -95,7 +121,7 @@ public class Minesweeper extends JPanel {
                     JOptionPane.QUESTION_MESSAGE,
                     null, options,
                     options[0]);
-            if (option > 2) {
+            if (option == -1) {
                 System.out.println("You didn't choose one!");
             } else {
                 break;
@@ -109,6 +135,31 @@ public class Minesweeper extends JPanel {
         flags = mineNumber;
     }
 
+    private boolean checkForWin() {
+        int counter = 0;
+        ArrayList<Box> boxes = new ArrayList<>();
+        for (ArrayList<Box> row : matrix) {
+            for (Box box : row) {
+                if (!box.isChecked()) {
+                    //return false;
+                    ++counter;
+                    if (counter > remainingFlags) {
+                        return false;
+                    }
+                    boxes.add(box);
+                }
+            }
+        }
+        if (counter == remainingFlags) {
+            for (Box box : boxes) {
+                box.setFlag(true);
+            }
+            remainingFlags = 0;
+            return true;
+        }
+        return false;
+    }
+
     private void showMines() {
         for (ArrayList<Box> row : matrix) {
             for (Box box : row) {
@@ -118,11 +169,12 @@ public class Minesweeper extends JPanel {
             }
         }
         removeMouseListener(mouseAdapter);
+        timer.cancel();
     }
 
     private Position getPosition(Point mousePoint) {
-        for (int indexRows = 0; indexRows < height; indexRows++) {
-            for (int indexColumns = 0; indexColumns < width; indexColumns++) {
+        for (int indexRows = 0; indexRows < height; ++indexRows) {
+            for (int indexColumns = 0; indexColumns < width; ++indexColumns) {
                 if (mousePoint.getX() >= (indexColumns + 1) * sideLength + distance * indexColumns &&
                         mousePoint.getX() <= (indexColumns + 2) * sideLength + distance * indexColumns &&
                         mousePoint.getY() >= (indexRows + 1) * sideLength + distance * indexRows &&
@@ -144,15 +196,19 @@ public class Minesweeper extends JPanel {
     }
 
     public Dimension getDimensions() {
-        return new Dimension((width + 2) * sideLength + distance * width, (height + 3) * sideLength + distance * height);
+        return new Dimension((width + 3) * sideLength + distance * width - 30, (height + 3) * sideLength + distance * height - distance);
     }
 
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
-        for (int row = 0; row < matrix.size(); row++)
-            for (int column = 0; column < matrix.get(row).size(); column++) {
+        g.setFont(new Font("TimesRoman", Font.BOLD, sideLength / 2));
+        g.drawString(Integer.toString(remainingFlags), sideLength / 4, sideLength / 2);
+        g.drawString(Integer.toString(interval), getDimensions().width - sideLength, sideLength / 2);
+        for (int row = 0; row < matrix.size(); ++row) {
+            for (int column = 0; column < matrix.get(row).size(); ++column) {
                 matrix.get(row).get(column).draw(g, (column + 1) * sideLength + distance * column, (row + 1) * sideLength + distance * row, sideLength);
             }
+        }
     }
 
     private void restart() {
@@ -162,6 +218,9 @@ public class Minesweeper extends JPanel {
         generateMines();
         generateNumbers();
         remainingFlags = flags;
+        interval = 0;
+        timer.cancel();
+        Timer();
         repaint();
     }
 
@@ -191,8 +250,8 @@ public class Minesweeper extends JPanel {
     }
 
     private void generateNumbers() {
-        for (int indexRows = 0; indexRows < height; indexRows++) {
-            for (int indexColumns = 0; indexColumns < width; indexColumns++) {
+        for (int indexRows = 0; indexRows < height; ++indexRows) {
+            for (int indexColumns = 0; indexColumns < width; ++indexColumns) {
                 matrix.get(indexRows).get(indexColumns).setNumber(getNumber(indexRows, indexColumns));
             }
         }

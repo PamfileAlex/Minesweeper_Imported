@@ -58,6 +58,10 @@ public class Box {
         this.flag = flag;
     }
 
+    public boolean isChecked() {
+        return visible || flag;
+    }
+
     public void draw(Graphics g, int x, int y, int sideLength) {
         g.setColor(Color.WHITE);
         if (mine) {
