@@ -13,9 +13,9 @@ public class Minesweeper extends JPanel {
     private final int distance = 5;
     private int remainingFlags;
     private int flags;
-    private static int interval = 0;
-    private static Timer timer;
-    private static boolean isRunning = false;
+    private int interval = 0;
+    private Timer timer;
+    private boolean isRunning = false;
 
     static private final ArrayList<Difficulty> difficulties = new ArrayList<>(
             Arrays.asList(new Difficulty(9, 9, 10),

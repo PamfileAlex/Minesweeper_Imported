@@ -1,9 +1,6 @@
 import javax.swing.*;
 import java.awt.*;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
-import java.awt.event.KeyAdapter;
-import java.awt.event.KeyEvent;
+import java.awt.event.*;
 
 public class MinesweeperMenu extends JFrame implements ActionListener {
     private CustomButton BeginnerButton, IntermediateButton, ExpertButton, ExitButton;
@@ -16,13 +13,14 @@ public class MinesweeperMenu extends JFrame implements ActionListener {
     private static final int buttonHeight = 50;
 
     public MinesweeperMenu() {
+        this.setTitle("Minesweeper");
         this.setSize(width, height);
         Container frameContainer = this.getContentPane();
         //frameContainer.setLayout(null);
 
         initButtons(frameContainer);
 
-        ImagePanel BackgroundImage = new ImagePanel("Assets/MinesweeperBackground.jpg");
+        ImagePanel BackgroundImage = new ImagePanel("Assets/Background.jpg");
         this.add(BackgroundImage);
 
         this.setVisible(true);
@@ -52,36 +50,49 @@ public class MinesweeperMenu extends JFrame implements ActionListener {
         ExitButton.addActionListener(this);
     }
 
-    public void actionPerformed(ActionEvent e) {
-        String key = e.getActionCommand();
+    public void actionPerformed(ActionEvent actionEvent) {
+        String key = actionEvent.getActionCommand();
 
-        if (key == "Beginner") {
-            //this.dispose();
-            this.setVisible(false);
-            difficultyOption = 0;
-            initUI();
-            this.setVisible(true);
-        } else if (key == "Intermediate") {
-            this.dispose();
-            difficultyOption = 1;
-            initUI();
-        } else if (key == "Expert") {
-            this.dispose();
-            difficultyOption = 2;
-            initUI();
-        } else
-            System.exit(0);
+        switch (key) {
+            case "Beginner" -> {
+                this.dispose();
+                //this.setVisible(false);
+                difficultyOption = 0;
+                BeginnerButton.setEnter(false);
+                initGame();
+            }
+            case "Intermediate" -> {
+                this.dispose();
+                difficultyOption = 1;
+                IntermediateButton.setEnter(false);
+                initGame();
+            }
+            case "Expert" -> {
+                this.dispose();
+                difficultyOption = 2;
+                ExpertButton.setEnter(false);
+                initGame();
+            }
+            default -> System.exit(0);
+        }
     }
 
-    private static void initUI() {
+    private void initGame() {
         JFrame frame = new JFrame("Minesweeper");
-        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        //frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        frame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         Minesweeper game = new Minesweeper(difficultyOption);
         frame.add(game);
-        frame.addKeyListener(new ESCKeyListener());
         frame.setSize(game.getDimensions());
         frame.setResizable(false);
         frame.setVisible(true);
+        frame.addWindowListener(new WindowAdapter() {
+            @Override
+            public void windowClosing(WindowEvent e) {
+                super.windowClosing(e);
+                MinesweeperMenu.super.setVisible(true);
+            }
+        });
     }
 
     public static void main(String[] args) {
