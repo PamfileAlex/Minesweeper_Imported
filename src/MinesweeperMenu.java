@@ -5,19 +5,17 @@ import java.awt.event.*;
 public class MinesweeperMenu extends JFrame implements ActionListener {
     private CustomButton BeginnerButton, IntermediateButton, ExpertButton, ExitButton;
     private static int difficultyOption;
-    //private static final JFrame frame = new JFrame();
 
     private static final int width = 1280;
     private static final int height = 720;
     private static final int buttonWidth = 200;
-    private static final int buttonHeight = 50;
+    private static final int buttonHeight = 60;
 
     public MinesweeperMenu() {
         this.setTitle("Minesweeper");
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         this.setSize(width, height);
         Container frameContainer = this.getContentPane();
-        //frameContainer.setLayout(null);
 
         initButtons(frameContainer);
 
@@ -30,19 +28,19 @@ public class MinesweeperMenu extends JFrame implements ActionListener {
 
     private void initButtons(Container frameContainer) {
         BeginnerButton = new CustomButton("Beginner");
-        BeginnerButton.setBounds((width - buttonWidth) / 2, 200, buttonWidth, buttonHeight);
+        BeginnerButton.setBounds(40, 180, buttonWidth, buttonHeight);
         frameContainer.add(BeginnerButton);
 
         IntermediateButton = new CustomButton("Intermediate");
-        IntermediateButton.setBounds((width - buttonWidth) / 2, 270, buttonWidth, buttonHeight);
+        IntermediateButton.setBounds(40, 260, buttonWidth, buttonHeight);
         frameContainer.add(IntermediateButton);
 
         ExpertButton = new CustomButton("Expert");
-        ExpertButton.setBounds((width - buttonWidth) / 2, 340, buttonWidth, buttonHeight);
+        ExpertButton.setBounds(40, 340, buttonWidth, buttonHeight);
         frameContainer.add(ExpertButton);
 
         ExitButton = new CustomButton("Exit");
-        ExitButton.setBounds((width - buttonWidth) / 2, 410, buttonWidth, buttonHeight);
+        ExitButton.setBounds(40, 420, buttonWidth, buttonHeight);
         frameContainer.add(ExitButton);
 
         BeginnerButton.addActionListener(this);
