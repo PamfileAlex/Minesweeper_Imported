@@ -53,14 +53,6 @@ public class Minesweeper extends JPanel {
         reset.addActionListener(e -> {
             restart();
         });
-
-        try {
-            GraphicsEnvironment ge =
-                    GraphicsEnvironment.getLocalGraphicsEnvironment();
-            ge.registerFont(Font.createFont(Font.TRUETYPE_FONT, new File("Assets/DSEG14Modern-Bold.ttf")));
-        } catch (IOException |FontFormatException e) {
-            //Handle exception
-        }
     }
 
     private void Timer() {
@@ -223,8 +215,7 @@ public class Minesweeper extends JPanel {
 
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
-        //g.setFont(new Font("TimesRoman", Font.BOLD, sideLength / 2));
-        g.setFont(new Font("ComicSans", Font.BOLD, Box.sideLength / 2));
+        g.setFont(new Font("TimesRoman", Font.BOLD, Box.sideLength / 2));
         g.drawString(Integer.toString(remainingFlags), Box.sideLength / 4, Box.sideLength / 2);
         g.drawString(Integer.toString(interval), getDimensions().width - Box.sideLength, Box.sideLength / 2);
         for (int row = 0; row < matrix.size(); ++row) {
