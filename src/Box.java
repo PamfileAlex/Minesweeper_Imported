@@ -5,40 +5,29 @@ import java.util.ArrayList;
 import java.util.Arrays;
 
 public class Box {
-    private int number = -1;
+    private int number;
     private boolean mine;
     private boolean visible;
     private boolean flag;
-    private static final ArrayList<Color> colors = new ArrayList<>(
-            Arrays.asList(null,
-                    Color.BLUE,
-                    Color.GREEN,
-                    Color.RED,
-                    new Color(6, 19, 154),
-                    new Color(142, 18, 18),
-                    new Color(14, 150, 161),
-                    Color.BLACK,
-                    new Color(195, 3, 238),
-                    Color.YELLOW));
-    private static final ImageIcon FlagImage = new ImageIcon("Assets/Flag.png");
-    private static final ImageIcon MineImage = new ImageIcon("Assets/Mine.png");
-    private static final ImageIcon IncorrectMineImage = new ImageIcon("Assets/IncorrectMine.png");
-
-    private static final ArrayList<ImageIcon> images = new ArrayList<>(
-            Arrays.asList(new ImageIcon("Assets/0.png"),
-                    new ImageIcon("Assets/1.png"),
-                    new ImageIcon("Assets/2.png"),
-                    new ImageIcon("Assets/3.png"),
-                    new ImageIcon("Assets/4.png"),
-                    new ImageIcon("Assets/5.png"),
-                    new ImageIcon("Assets/6.png"),
-                    new ImageIcon("Assets/7.png"),
-                    new ImageIcon("Assets/8.png"),
-                    new ImageIcon("Assets/facingDown.png"),
-                    new ImageIcon("Assets/flagged.png"),
-                    new ImageIcon("Assets/Mine.png"))
+    public static final int sideLength = 40;
+    public static final int distance = 2;
+    private static final ArrayList<BufferedImage> images = new ArrayList<>(
+            Arrays.asList(getScaledImage(new ImageIcon("Assets/0.png")),
+                    getScaledImage(new ImageIcon("Assets/1.png")),
+                    getScaledImage(new ImageIcon("Assets/2.png")),
+                    getScaledImage(new ImageIcon("Assets/3.png")),
+                    getScaledImage(new ImageIcon("Assets/4.png")),
+                    getScaledImage(new ImageIcon("Assets/5.png")),
+                    getScaledImage(new ImageIcon("Assets/6.png")),
+                    getScaledImage(new ImageIcon("Assets/7.png")),
+                    getScaledImage(new ImageIcon("Assets/8.png")),
+                    getScaledImage(new ImageIcon("Assets/facingDown.png")),
+                    getScaledImage(new ImageIcon("Assets/flagged.png")),
+                    getScaledImage(new ImageIcon("Assets/Mine.png")))
     );
-
+    private static final int FACING_DOWN_IMAGE = 9;
+    private static final int FLAGGED_IMAGE = 10;
+    private static final int MINE_IMAGE = 11;
 
     public Box() {
         this.number = 0;
@@ -83,61 +72,27 @@ public class Box {
         return visible || flag;
     }
 
-    public void draw(Graphics g, int x, int y, int sideLength) {
+    public void draw(Graphics g, int x, int y) {
         BufferedImage scaledImage;
-        if (mine && visible) {
-            scaledImage = getScaledImage(images.get(11), sideLength);
+        if (flag) {
+            scaledImage = images.get(FLAGGED_IMAGE);
+        } else if (mine && visible) {
+            scaledImage = images.get(MINE_IMAGE);
             g.setColor(Color.BLACK);
             g.drawRect(x, y, sideLength, sideLength);
-        } else if (flag) {
-            scaledImage = getScaledImage(images.get(10), sideLength);
         } else if (!visible) {
-            scaledImage = getScaledImage(images.get(9), sideLength);
+            scaledImage = images.get(FACING_DOWN_IMAGE);
         } else {
-            scaledImage = getScaledImage(images.get(number), sideLength);
+            scaledImage = images.get(number);
         }
         g.drawImage(scaledImage, x, y, sideLength, sideLength, null);
     }
 
-//    public void draw(Graphics g, int x, int y, int sideLength) {
-//        g.setColor(Color.BLACK);
-//        g.drawRect(x, y, sideLength, sideLength);
-//        g.setColor(Color.WHITE);
-//        if (mine) {
-//            //g.setColor(Color.RED);
-//            BufferedImage scaledImage = getScaledImage(MineImage, sideLength);
-//            g.drawImage(scaledImage, x, y, sideLength, sideLength, null);
-//            return;
-//        }
-//        if (!visible) {
-//            g.setColor(Color.GRAY);
-//        }
-//        if (flag) {
-//            //g.setColor(Color.YELLOW);
-//            BufferedImage scaledImage = getScaledImage(FlagImage, sideLength);
-//            g.drawImage(scaledImage, x, y, sideLength, sideLength, null);
-//            return;
-//        }
-//        g.fillRect(x, y, sideLength, sideLength);
-//        if (!visible || flag) {
-//            return;
-//        }
-//        if (number != 0) {
-//            g.setColor(colors.get(number));
-//            Font font = new Font("TimesRoman", Font.BOLD, sideLength / 2);
-//            g.setFont(font);
-//            String text = ((Integer) number).toString();
-//            FontMetrics metrics = g.getFontMetrics(font);
-//            g.drawString(text, x + (sideLength - metrics.stringWidth(text)) / 2, y + ((sideLength - metrics.getHeight()) / 2) + metrics.getAscent());
-//        }
-//    }
-
-    private BufferedImage getScaledImage(ImageIcon imageIcon, int sideLength) {
+    private static BufferedImage getScaledImage(ImageIcon imageIcon) {
         BufferedImage image = new BufferedImage(sideLength, sideLength, BufferedImage.TYPE_INT_RGB);
         Graphics2D g2d = (Graphics2D) image.createGraphics();
         g2d.addRenderingHints(new RenderingHints(RenderingHints.KEY_RENDERING, RenderingHints.VALUE_RENDER_QUALITY));
         g2d.drawImage(imageIcon.getImage(), 0, 0, sideLength, sideLength, null);
-
         return image;
     }
 }

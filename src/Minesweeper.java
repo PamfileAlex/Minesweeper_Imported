@@ -1,6 +1,8 @@
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.*;
+import java.io.File;
+import java.io.IOException;
 import java.util.*;
 import java.util.Timer;
 
@@ -9,8 +11,6 @@ public class Minesweeper extends JPanel {
     private int height;
     private int width;
     private int mineNumber;
-    private final int sideLength = 40;
-    private final int distance = 5;
     private int remainingFlags;
     private int flags;
     private int interval = 0;
@@ -45,7 +45,6 @@ public class Minesweeper extends JPanel {
         generateNumbers();
 
         addMouseListener(mouseAdapter);
-        //addKeyListener(keyAdapter);
 
         CustomButton reset = new CustomButton("Restart");
         reset.setBounds(width / 2 - 10, 10, 20, 10);
@@ -55,7 +54,13 @@ public class Minesweeper extends JPanel {
             restart();
         });
 
-        //Timer();
+        try {
+            GraphicsEnvironment ge =
+                    GraphicsEnvironment.getLocalGraphicsEnvironment();
+            ge.registerFont(Font.createFont(Font.TRUETYPE_FONT, new File("Assets/DSEG14Modern-Bold.ttf")));
+        } catch (IOException |FontFormatException e) {
+            //Handle exception
+        }
     }
 
     private void Timer() {
@@ -69,21 +74,6 @@ public class Minesweeper extends JPanel {
             }
         }, delay, period);
     }
-
-//    private final KeyAdapter keyAdapter = new KeyAdapter() {
-//        @Override
-//        public void keyReleased(KeyEvent e) {
-//            super.keyReleased(e);
-//            System.out.println("TEST");
-//            if (e.getKeyCode() == KeyEvent.VK_ESCAPE) {   //this is the code for the escape key
-//                System.out.println("The key has been pressed");
-//                System.exit(0);
-//            }
-//            if (e.getKeyCode() == KeyEvent.VK_1) {
-//                System.out.println("APASAT");
-//            }
-//        }
-//    };
 
     private final MouseAdapter mouseAdapter = new MouseAdapter() {
         public void mousePressed(MouseEvent mouseEvent) {
@@ -206,10 +196,10 @@ public class Minesweeper extends JPanel {
     private Position getPosition(Point mousePoint) {
         for (int indexRows = 0; indexRows < height; ++indexRows) {
             for (int indexColumns = 0; indexColumns < width; ++indexColumns) {
-                if (mousePoint.getX() >= (indexColumns + 1) * sideLength + distance * indexColumns &&
-                        mousePoint.getX() <= (indexColumns + 2) * sideLength + distance * indexColumns &&
-                        mousePoint.getY() >= (indexRows + 1) * sideLength + distance * indexRows &&
-                        mousePoint.getY() <= (indexRows + 2) * sideLength + distance * indexRows) {
+                if (mousePoint.getX() >= (indexColumns + 1) * Box.sideLength + Box.distance * indexColumns &&
+                        mousePoint.getX() <= (indexColumns + 2) * Box.sideLength + Box.distance * indexColumns &&
+                        mousePoint.getY() >= (indexRows + 1) * Box.sideLength + Box.distance * indexRows &&
+                        mousePoint.getY() <= (indexRows + 2) * Box.sideLength + Box.distance * indexRows) {
                     return new Position(indexRows, indexColumns);
                 }
             }
@@ -227,17 +217,20 @@ public class Minesweeper extends JPanel {
     }
 
     public Dimension getDimensions() {
-        return new Dimension((width + 3) * sideLength + distance * width - 30, (height + 3) * sideLength + distance * height - distance);
+        return new Dimension((width + 3) * Box.sideLength + Box.distance * width - 30,
+                (height + 3) * Box.sideLength + Box.distance * height - Box.distance);
     }
 
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
-        g.setFont(new Font("TimesRoman", Font.BOLD, sideLength / 2));
-        g.drawString(Integer.toString(remainingFlags), sideLength / 4, sideLength / 2);
-        g.drawString(Integer.toString(interval), getDimensions().width - sideLength, sideLength / 2);
+        //g.setFont(new Font("TimesRoman", Font.BOLD, sideLength / 2));
+        g.setFont(new Font("ComicSans", Font.BOLD, Box.sideLength / 2));
+        g.drawString(Integer.toString(remainingFlags), Box.sideLength / 4, Box.sideLength / 2);
+        g.drawString(Integer.toString(interval), getDimensions().width - Box.sideLength, Box.sideLength / 2);
         for (int row = 0; row < matrix.size(); ++row) {
             for (int column = 0; column < matrix.get(row).size(); ++column) {
-                matrix.get(row).get(column).draw(g, (column + 1) * sideLength + distance * column, (row + 1) * sideLength + distance * row, sideLength);
+                matrix.get(row).get(column).draw(g, (column + 1) * Box.sideLength + Box.distance * column,
+                        (row + 1) * Box.sideLength + Box.distance * row);
             }
         }
     }

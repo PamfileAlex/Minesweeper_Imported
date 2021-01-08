@@ -14,6 +14,7 @@ public class MinesweeperMenu extends JFrame implements ActionListener {
 
     public MinesweeperMenu() {
         this.setTitle("Minesweeper");
+        this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         this.setSize(width, height);
         Container frameContainer = this.getContentPane();
         //frameContainer.setLayout(null);
@@ -29,19 +30,19 @@ public class MinesweeperMenu extends JFrame implements ActionListener {
 
     private void initButtons(Container frameContainer) {
         BeginnerButton = new CustomButton("Beginner");
-        BeginnerButton.setBounds((width - buttonWidth) / 2, 50, buttonWidth, buttonHeight);
+        BeginnerButton.setBounds((width - buttonWidth) / 2, 200, buttonWidth, buttonHeight);
         frameContainer.add(BeginnerButton);
 
         IntermediateButton = new CustomButton("Intermediate");
-        IntermediateButton.setBounds((width - buttonWidth) / 2, 150, buttonWidth, buttonHeight);
+        IntermediateButton.setBounds((width - buttonWidth) / 2, 270, buttonWidth, buttonHeight);
         frameContainer.add(IntermediateButton);
 
         ExpertButton = new CustomButton("Expert");
-        ExpertButton.setBounds((width - buttonWidth) / 2, 250, buttonWidth, buttonHeight);
+        ExpertButton.setBounds((width - buttonWidth) / 2, 340, buttonWidth, buttonHeight);
         frameContainer.add(ExpertButton);
 
         ExitButton = new CustomButton("Exit");
-        ExitButton.setBounds((width - buttonWidth) / 2, 350, buttonWidth, buttonHeight);
+        ExitButton.setBounds((width - buttonWidth) / 2, 410, buttonWidth, buttonHeight);
         frameContainer.add(ExitButton);
 
         BeginnerButton.addActionListener(this);
