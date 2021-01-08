@@ -41,8 +41,8 @@ public class Minesweeper extends JPanel {
                 matrix.get(indexRows).add(new Box());
             }
         }
-        generateMines();
-        generateNumbers();
+//        generateMines();
+//        generateNumbers();
 
         addMouseListener(mouseAdapter);
 
@@ -76,6 +76,8 @@ public class Minesweeper extends JPanel {
             if (!isRunning) {
                 Timer();
                 isRunning = true;
+                generateMines(position);
+                generateNumbers();
             }
             if (SwingUtilities.isLeftMouseButton(mouseEvent)) {
                 leftMousePressed(position);
@@ -230,8 +232,8 @@ public class Minesweeper extends JPanel {
         removeMouseListener(mouseAdapter);
         addMouseListener(mouseAdapter);
         resetMatrix();
-        generateMines();
-        generateNumbers();
+//        generateMines();
+//        generateNumbers();
         remainingFlags = flags;
         interval = 0;
         timer.cancel();
@@ -251,12 +253,16 @@ public class Minesweeper extends JPanel {
         }
     }
 
-    private void generateMines() {
+    private void generateMines(Position position) {
         int remainingMines = mineNumber;
         do {
             Random rand = new Random();
             int row = rand.nextInt(height);
             int column = rand.nextInt(width);
+            if (row >= position.getRow() - 1 && row <= position.getRow() + 1 &&
+                    column >= position.getColumn() - 1 && column <= position.getColumn() + 1) {
+                continue;
+            }
             Box box = matrix.get(row).get(column);
             if (!box.hasMine()) {
                 box.setMine(true);
