@@ -15,15 +15,24 @@ public class Minesweeper extends JPanel {
     private int flags;
     private static int interval = 0;
     private static Timer timer;
+    private static boolean isRunning = false;
 
     static private final ArrayList<Difficulty> difficulties = new ArrayList<>(
             Arrays.asList(new Difficulty(9, 9, 10),
                     new Difficulty(16, 16, 40),
                     new Difficulty(16, 30, 99)));
 
-    public Minesweeper() {
+    public Minesweeper(int difficultyOption) {
         clearMatrix();
-        selectDifficulty();
+        //selectDifficulty();
+
+        Difficulty difficulty = difficulties.get(difficultyOption);
+        height = difficulty.getHeight();
+        width = difficulty.getWidth();
+        mineNumber = difficulty.getMineNumber();
+        remainingFlags = mineNumber;
+        flags = mineNumber;
+
         matrix = new ArrayList<>(width);
         matrix.ensureCapacity(height);
         for (int indexRows = 0; indexRows < height; ++indexRows) {
@@ -36,14 +45,17 @@ public class Minesweeper extends JPanel {
         generateNumbers();
 
         addMouseListener(mouseAdapter);
+        //addKeyListener(keyAdapter);
 
-        JButton reset = new JButton("Restart");
+        CustomButton reset = new CustomButton("Restart");
+        reset.setBounds(width / 2 - 10, 10, 20, 10);
+        reset.setFont(getFont().deriveFont(12.0f));
         this.add(reset);
         reset.addActionListener(e -> {
             restart();
         });
 
-        Timer();
+        //Timer();
     }
 
     private void Timer() {
@@ -58,11 +70,30 @@ public class Minesweeper extends JPanel {
         }, delay, period);
     }
 
+//    private final KeyAdapter keyAdapter = new KeyAdapter() {
+//        @Override
+//        public void keyReleased(KeyEvent e) {
+//            super.keyReleased(e);
+//            System.out.println("TEST");
+//            if (e.getKeyCode() == KeyEvent.VK_ESCAPE) {   //this is the code for the escape key
+//                System.out.println("The key has been pressed");
+//                System.exit(0);
+//            }
+//            if (e.getKeyCode() == KeyEvent.VK_1) {
+//                System.out.println("APASAT");
+//            }
+//        }
+//    };
+
     private final MouseAdapter mouseAdapter = new MouseAdapter() {
         public void mousePressed(MouseEvent mouseEvent) {
             Position position = getPosition(mouseEvent.getPoint());
             if (position == null) {
                 return;
+            }
+            if (!isRunning) {
+                Timer();
+                isRunning = true;
             }
             if (SwingUtilities.isLeftMouseButton(mouseEvent)) {
                 leftMousePressed(position);
@@ -220,7 +251,8 @@ public class Minesweeper extends JPanel {
         remainingFlags = flags;
         interval = 0;
         timer.cancel();
-        Timer();
+        //Timer();
+        isRunning = false;
         repaint();
     }
 
