@@ -90,7 +90,7 @@ public class Box {
 
     private static BufferedImage getScaledImage(ImageIcon imageIcon) {
         BufferedImage image = new BufferedImage(sideLength, sideLength, BufferedImage.TYPE_INT_RGB);
-        Graphics2D g2d = (Graphics2D) image.createGraphics();
+        Graphics2D g2d = image.createGraphics();
         g2d.addRenderingHints(new RenderingHints(RenderingHints.KEY_RENDERING, RenderingHints.VALUE_RENDER_QUALITY));
         g2d.drawImage(imageIcon.getImage(), 0, 0, sideLength, sideLength, null);
         return image;

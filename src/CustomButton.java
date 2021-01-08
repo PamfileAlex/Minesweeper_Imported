@@ -1,6 +1,4 @@
-
 import java.awt.Color;
-import java.awt.Font;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.RenderingHints;
@@ -10,11 +8,7 @@ import java.awt.event.MouseEvent;
 import java.awt.geom.RoundRectangle2D;
 import javax.swing.JButton;
 
-/**
- * @author Anerfinity
- */
 public class CustomButton extends JButton {
-
     private Color MouseHover = new Color(255, 111, 99);
     private Color MousePress = new Color(36, 168, 110);
     private Color WarnaBackground = new Color(255, 51, 0);

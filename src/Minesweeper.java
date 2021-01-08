@@ -1,8 +1,6 @@
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.*;
-import java.io.File;
-import java.io.IOException;
 import java.util.*;
 import java.util.Timer;
 
@@ -218,8 +216,8 @@ public class Minesweeper extends JPanel {
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
         g.setFont(new Font("TimesRoman", Font.BOLD, Box.sideLength / 2));
-        g.drawString(Integer.toString(remainingFlags), Box.sideLength / 4, Box.sideLength / 2);
-        g.drawString(Integer.toString(interval), getDimensions().width - Box.sideLength, Box.sideLength / 2);
+        g.drawString(Integer.toString(remainingFlags), Box.sideLength + Box.distance * 2, Box.sideLength * 2 / 3);
+        g.drawString(Integer.toString(interval), getDimensions().width - Box.sideLength * 2, Box.sideLength * 2 / 3);
         for (int row = 0; row < matrix.size(); ++row) {
             for (int column = 0; column < matrix.get(row).size(); ++column) {
                 matrix.get(row).get(column).draw(g, (column + 1) * Box.sideLength + Box.distance * column,
@@ -236,7 +234,9 @@ public class Minesweeper extends JPanel {
 //        generateNumbers();
         remainingFlags = flags;
         interval = 0;
-        timer.cancel();
+        if (timer != null) {
+            timer.cancel();
+        }
         //Timer();
         isRunning = false;
         repaint();

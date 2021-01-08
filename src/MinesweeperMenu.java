@@ -23,6 +23,7 @@ public class MinesweeperMenu extends JFrame implements ActionListener {
         this.add(BackgroundImage);
 
         this.setVisible(true);
+        this.setLocationRelativeTo(null);
         this.setResizable(false);
     }
 
@@ -85,11 +86,12 @@ public class MinesweeperMenu extends JFrame implements ActionListener {
         frame.setSize(game.getDimensions());
         frame.setResizable(false);
         frame.setVisible(true);
+        frame.setLocationRelativeTo(null);
         frame.addWindowListener(new WindowAdapter() {
             @Override
             public void windowClosing(WindowEvent e) {
                 super.windowClosing(e);
-                MinesweeperMenu.super.setVisible(true);
+                MinesweeperMenu.this.setVisible(true);
             }
         });
     }

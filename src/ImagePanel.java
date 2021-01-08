@@ -18,7 +18,7 @@ public class ImagePanel extends JPanel {
 
     private BufferedImage getScaledImage(){
         BufferedImage image = new BufferedImage(getWidth(),getHeight(), BufferedImage.TYPE_INT_RGB);
-        Graphics2D g2d = (Graphics2D) image.createGraphics();
+        Graphics2D g2d = image.createGraphics();
         g2d.addRenderingHints(new RenderingHints(RenderingHints.KEY_RENDERING,RenderingHints.VALUE_RENDER_QUALITY));
         g2d.drawImage(backImage.getImage(), 0, 0,getWidth(),getHeight(), null);
 
