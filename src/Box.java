@@ -29,13 +29,6 @@ public class Box {
     private static final int FLAGGED_IMAGE = 10;
     private static final int MINE_IMAGE = 11;
 
-    public Box() {
-        this.number = 0;
-        this.mine = false;
-        this.visible = false;
-        this.flag = false;
-    }
-
     public int getNumber() {
         return number;
     }
@@ -70,6 +63,13 @@ public class Box {
 
     public boolean isChecked() {
         return visible || flag;
+    }
+
+    public void reset() {
+        number = 0;
+        mine = false;
+        visible = false;
+        flag = false;
     }
 
     public void draw(Graphics g, int x, int y) {

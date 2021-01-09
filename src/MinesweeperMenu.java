@@ -117,9 +117,9 @@ public class MinesweeperMenu extends JFrame implements ActionListener {
                     JOptionPane.OK_CANCEL_OPTION,
                     JOptionPane.PLAIN_MESSAGE);
 
-            int boardHeight = 0;
-            int boardWidth = 0;
-            int mineNumber = 0;
+            int boardHeight;
+            int boardWidth;
+            int mineNumber;
 
             if (result == JOptionPane.YES_OPTION) {
                 try {

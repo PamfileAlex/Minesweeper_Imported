@@ -1,12 +1,11 @@
 import javax.swing.*;
-import javax.swing.border.EmptyBorder;
 import java.awt.*;
 import java.awt.event.*;
 import java.util.*;
 import java.util.Timer;
 
 public class Minesweeper extends JPanel {
-    private final ArrayList<ArrayList<Box>> matrix;
+    private ArrayList<ArrayList<Box>> matrix;
     private int height;
     private int width;
     private int mineNumber;
@@ -17,31 +16,15 @@ public class Minesweeper extends JPanel {
     private boolean isRunning = false;
 
     public Minesweeper(Difficulty difficultyOption) {
-        clearMatrix();
-        //selectDifficulty();
-
         setDifficulty(difficultyOption);
-
-        matrix = new ArrayList<>(width);
-        matrix.ensureCapacity(height);
-        for (int indexRows = 0; indexRows < height; ++indexRows) {
-            matrix.add(new ArrayList<>(width));
-            for (int indexColumns = 0; indexColumns < width; ++indexColumns) {
-                matrix.get(indexRows).add(new Box());
-            }
-        }
-//        generateMines();
-//        generateNumbers();
-
+        createMatrix();
         addMouseListener(mouseAdapter);
+        innitResetButton();
+    }
 
-        CustomButton reset = new CustomButton("Restart");
-        reset.setBounds(width / 2 - 10, 10, 20, 10);
-        reset.setFont(getFont().deriveFont(12.0f));
-        this.add(reset);
-        reset.addActionListener(e -> {
-            restart();
-        });
+    public Dimension getDimensions() {
+        return new Dimension((width + 3) * Box.sideLength + Box.distance * width - 30,
+                (height + 3) * Box.sideLength + Box.distance * height - Box.distance);
     }
 
     private void setDifficulty(Difficulty difficultyOption) {
@@ -55,16 +38,38 @@ public class Minesweeper extends JPanel {
         flags = mineNumber;
     }
 
-    private void Timer() {
-        int delay = 1000;
-        int period = 1000;
-        timer = new Timer();
-        timer.scheduleAtFixedRate(new TimerTask() {
-            public void run() {
-                ++interval;
-                repaint();
+    private void createMatrix() {
+        matrix = new ArrayList<>(width);
+        matrix.ensureCapacity(height);
+        for (int indexRows = 0; indexRows < height; ++indexRows) {
+            matrix.add(new ArrayList<>(width));
+            for (int indexColumns = 0; indexColumns < width; ++indexColumns) {
+                matrix.get(indexRows).add(new Box());
             }
-        }, delay, period);
+        }
+    }
+
+    private void innitResetButton() {
+        CustomButton reset = new CustomButton("Restart");
+        reset.setBounds(width / 2 - 10, 10, 20, 10);
+        reset.setFont(getFont().deriveFont(12.0f));
+        this.add(reset);
+        reset.addActionListener(e -> {
+            restart();
+        });
+    }
+
+    protected void paintComponent(Graphics g) {
+        super.paintComponent(g);
+        g.setFont(new Font("TimesRoman", Font.BOLD, Box.sideLength / 2));
+        g.drawString(Integer.toString(remainingFlags), Box.sideLength + Box.distance * 2, Box.sideLength * 2 / 3);
+        g.drawString(Integer.toString(interval), getDimensions().width - Box.sideLength * 2, Box.sideLength * 2 / 3);
+        for (int row = 0; row < matrix.size(); ++row) {
+            for (int column = 0; column < matrix.get(row).size(); ++column) {
+                matrix.get(row).get(column).draw(g, (column + 1) * Box.sideLength + Box.distance * column,
+                        (row + 1) * Box.sideLength + Box.distance * row);
+            }
+        }
     }
 
     private final MouseAdapter mouseAdapter = new MouseAdapter() {
@@ -125,30 +130,31 @@ public class Minesweeper extends JPanel {
         repaint();
     }
 
-//    public void selectDifficulty() {
-//        Object[] options = {"Beginner", "Intermediate", "Expert"};
-//        int option;
-//        do {
-//            option = JOptionPane.showOptionDialog(null,
-//                    "Beginner, Intermediate or Expert?",
-//                    "Select Difficulty",
-//                    JOptionPane.DEFAULT_OPTION,
-//                    JOptionPane.QUESTION_MESSAGE,
-//                    null, options,
-//                    options[0]);
-//            if (option == -1) {
-//                System.out.println("You didn't choose one!");
-//            } else {
-//                break;
-//            }
-//        } while (true);
-//        Difficulty difficulty = difficulties.get(option);
-//        height = difficulty.getHeight();
-//        width = difficulty.getWidth();
-//        mineNumber = difficulty.getMineNumber();
-//        remainingFlags = mineNumber;
-//        flags = mineNumber;
-//    }
+    private Position getPosition(Point mousePoint) {
+        for (int indexRows = 0; indexRows < height; ++indexRows) {
+            for (int indexColumns = 0; indexColumns < width; ++indexColumns) {
+                if (mousePoint.getX() >= (indexColumns + 1) * Box.sideLength + Box.distance * indexColumns &&
+                        mousePoint.getX() <= (indexColumns + 2) * Box.sideLength + Box.distance * indexColumns &&
+                        mousePoint.getY() >= (indexRows + 1) * Box.sideLength + Box.distance * indexRows &&
+                        mousePoint.getY() <= (indexRows + 2) * Box.sideLength + Box.distance * indexRows) {
+                    return new Position(indexRows, indexColumns);
+                }
+            }
+        }
+        return null;
+    }
+
+    private void Timer() {
+        int delay = 1000;
+        int period = 1000;
+        timer = new Timer();
+        timer.scheduleAtFixedRate(new TimerTask() {
+            public void run() {
+                ++interval;
+                repaint();
+            }
+        }, delay, period);
+    }
 
     private boolean checkForWin() {
         int counter = 0;
@@ -187,57 +193,15 @@ public class Minesweeper extends JPanel {
         timer.cancel();
     }
 
-    private Position getPosition(Point mousePoint) {
-        for (int indexRows = 0; indexRows < height; ++indexRows) {
-            for (int indexColumns = 0; indexColumns < width; ++indexColumns) {
-                if (mousePoint.getX() >= (indexColumns + 1) * Box.sideLength + Box.distance * indexColumns &&
-                        mousePoint.getX() <= (indexColumns + 2) * Box.sideLength + Box.distance * indexColumns &&
-                        mousePoint.getY() >= (indexRows + 1) * Box.sideLength + Box.distance * indexRows &&
-                        mousePoint.getY() <= (indexRows + 2) * Box.sideLength + Box.distance * indexRows) {
-                    return new Position(indexRows, indexColumns);
-                }
-            }
-        }
-        return null;
-    }
-
-    private void clearMatrix() {
-        if (matrix == null) {
-            return;
-        }
-        for (ArrayList<Box> array : matrix)
-            array.clear();
-        matrix.clear();
-    }
-
-    public Dimension getDimensions() {
-        return new Dimension((width + 3) * Box.sideLength + Box.distance * width - 30,
-                (height + 3) * Box.sideLength + Box.distance * height - Box.distance);
-    }
-
-    protected void paintComponent(Graphics g) {
-        super.paintComponent(g);
-        g.setFont(new Font("TimesRoman", Font.BOLD, Box.sideLength / 2));
-        g.drawString(Integer.toString(remainingFlags), Box.sideLength + Box.distance * 2, Box.sideLength * 2 / 3);
-        g.drawString(Integer.toString(interval), getDimensions().width - Box.sideLength * 2, Box.sideLength * 2 / 3);
-        for (int row = 0; row < matrix.size(); ++row) {
-            for (int column = 0; column < matrix.get(row).size(); ++column) {
-                matrix.get(row).get(column).draw(g, (column + 1) * Box.sideLength + Box.distance * column,
-                        (row + 1) * Box.sideLength + Box.distance * row);
-            }
-        }
-    }
-
     private void restart() {
         removeMouseListener(mouseAdapter);
         addMouseListener(mouseAdapter);
         resetMatrix();
-//        generateMines();
-//        generateNumbers();
         remainingFlags = flags;
         interval = 0;
         if (timer != null) {
             timer.cancel();
+            timer.purge();
         }
         //Timer();
         isRunning = false;
@@ -247,10 +211,7 @@ public class Minesweeper extends JPanel {
     private void resetMatrix() {
         for (ArrayList<Box> row : matrix) {
             for (Box box : row) {
-                box.setNumber(0);
-                box.setMine(false);
-                box.setVisible(false);
-                box.setFlag(false);
+                box.reset();
             }
         }
     }
@@ -306,10 +267,6 @@ public class Minesweeper extends JPanel {
         return 0;
     }
 
-    private boolean checkPosition(int row, int column) {
-        return row >= 0 && row < height && column >= 0 && column < width;
-    }
-
     private void show(int row, int column) {
         Queue<Position> queue = new LinkedList<>();
         queue.add(new Position(row, column));
@@ -320,13 +277,9 @@ public class Minesweeper extends JPanel {
             if (box.getNumber() != 0 || box.hasMine()) {
                 continue;
             }
-            //showCheck(queue, current.getRow() - 1, current.getColumn() - 1);
             showCheck(queue, current.getRow() - 1, current.getColumn());
-            //showCheck(queue, current.getRow() - 1, current.getColumn() + 1);
             showCheck(queue, current.getRow(), current.getColumn() + 1);
-            //showCheck(queue, current.getRow() + 1, current.getColumn() + 1);
             showCheck(queue, current.getRow() + 1, current.getColumn());
-            //showCheck(queue, current.getRow() + 1, current.getColumn() - 1);
             showCheck(queue, current.getRow(), current.getColumn() - 1);
 
             if (box.getNumber() == 0) {
@@ -336,6 +289,10 @@ public class Minesweeper extends JPanel {
                 showCheck(queue, current.getRow() + 1, current.getColumn() - 1);
             }
         }
+    }
+
+    private boolean checkPosition(int row, int column) {
+        return row >= 0 && row < height && column >= 0 && column < width;
     }
 
     private void showCheck(Queue<Position> queue, int row, int column) {
