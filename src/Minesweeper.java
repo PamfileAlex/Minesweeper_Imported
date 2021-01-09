@@ -1,4 +1,5 @@
 import javax.swing.*;
+import javax.swing.border.EmptyBorder;
 import java.awt.*;
 import java.awt.event.*;
 import java.util.*;
@@ -24,12 +25,7 @@ public class Minesweeper extends JPanel {
         clearMatrix();
         //selectDifficulty();
 
-        Difficulty difficulty = difficulties.get(difficultyOption);
-        height = difficulty.getHeight();
-        width = difficulty.getWidth();
-        mineNumber = difficulty.getMineNumber();
-        remainingFlags = mineNumber;
-        flags = mineNumber;
+        setDifficulty(difficultyOption);
 
         matrix = new ArrayList<>(width);
         matrix.ensureCapacity(height);
@@ -51,6 +47,54 @@ public class Minesweeper extends JPanel {
         reset.addActionListener(e -> {
             restart();
         });
+    }
+
+    private void setDifficulty(int difficultyOption) {
+        if (difficultyOption < difficulties.size()) {
+            Difficulty difficulty = difficulties.get(difficultyOption);
+            height = difficulty.getHeight();
+            width = difficulty.getWidth();
+            mineNumber = difficulty.getMineNumber();
+        } else {
+            UIManager.put("TextField.background", Color.WHITE);
+            UIManager.put("TextField.border", BorderFactory.createCompoundBorder(
+                    new CustomBorder(),
+                    new EmptyBorder(new Insets(4,4,4,4))));
+            JPanel p = new JPanel();
+            JTextField heightText = new JTextField(3);
+            JTextField widthText = new JTextField(3);
+            JTextField mineText = new JTextField(3);
+//            heightText.setBounds(heightText.getX(),heightText.getY(),40,10);
+//            heightText.setMaximumSize(new Dimension(3,10));
+            heightText.setSize(3,10);
+
+            Object[] msg = {"Height:", heightText, "Width:", widthText, "Mines:", mineText};
+
+            int result = JOptionPane.showConfirmDialog(
+                    null,
+                    msg,
+                    "Custom Difficulty",
+                    JOptionPane.OK_CANCEL_OPTION,
+                    JOptionPane.PLAIN_MESSAGE);
+
+            if (result == JOptionPane.YES_OPTION) {
+                try {
+                    height = Integer.parseInt(heightText.getText());
+                    width = Integer.parseInt(widthText.getText());
+                    mineNumber = Integer.parseInt(mineText.getText());
+                } catch (NumberFormatException exc) {
+                    exc.printStackTrace();
+                    System.out.println("Error for custom difficulty");
+                }
+            } else {
+                System.out.println("Canceled");
+            }
+        }
+        if (mineNumber >= height * width) {
+            mineNumber = height * width - 9;
+        }
+        remainingFlags = mineNumber;
+        flags = mineNumber;
     }
 
     private void Timer() {
