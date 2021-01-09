@@ -16,12 +16,7 @@ public class Minesweeper extends JPanel {
     private Timer timer;
     private boolean isRunning = false;
 
-    static private final ArrayList<Difficulty> difficulties = new ArrayList<>(
-            Arrays.asList(new Difficulty(9, 9, 10),
-                    new Difficulty(16, 16, 40),
-                    new Difficulty(16, 30, 99)));
-
-    public Minesweeper(int difficultyOption) {
+    public Minesweeper(Difficulty difficultyOption) {
         clearMatrix();
         //selectDifficulty();
 
@@ -49,47 +44,10 @@ public class Minesweeper extends JPanel {
         });
     }
 
-    private void setDifficulty(int difficultyOption) {
-        if (difficultyOption < difficulties.size()) {
-            Difficulty difficulty = difficulties.get(difficultyOption);
-            height = difficulty.getHeight();
-            width = difficulty.getWidth();
-            mineNumber = difficulty.getMineNumber();
-        } else {
-            UIManager.put("TextField.background", Color.WHITE);
-            UIManager.put("TextField.border", BorderFactory.createCompoundBorder(
-                    new CustomBorder(),
-                    new EmptyBorder(new Insets(4,4,4,4))));
-            JPanel p = new JPanel();
-            JTextField heightText = new JTextField(3);
-            JTextField widthText = new JTextField(3);
-            JTextField mineText = new JTextField(3);
-//            heightText.setBounds(heightText.getX(),heightText.getY(),40,10);
-//            heightText.setMaximumSize(new Dimension(3,10));
-            heightText.setSize(3,10);
-
-            Object[] msg = {"Height:", heightText, "Width:", widthText, "Mines:", mineText};
-
-            int result = JOptionPane.showConfirmDialog(
-                    null,
-                    msg,
-                    "Custom Difficulty",
-                    JOptionPane.OK_CANCEL_OPTION,
-                    JOptionPane.PLAIN_MESSAGE);
-
-            if (result == JOptionPane.YES_OPTION) {
-                try {
-                    height = Integer.parseInt(heightText.getText());
-                    width = Integer.parseInt(widthText.getText());
-                    mineNumber = Integer.parseInt(mineText.getText());
-                } catch (NumberFormatException exc) {
-                    exc.printStackTrace();
-                    System.out.println("Error for custom difficulty");
-                }
-            } else {
-                System.out.println("Canceled");
-            }
-        }
+    private void setDifficulty(Difficulty difficultyOption) {
+        height = difficultyOption.getHeight();
+        width = difficultyOption.getWidth();
+        mineNumber = difficultyOption.getMineNumber();
         if (mineNumber >= height * width) {
             mineNumber = height * width - 9;
         }
@@ -167,30 +125,30 @@ public class Minesweeper extends JPanel {
         repaint();
     }
 
-    public void selectDifficulty() {
-        Object[] options = {"Beginner", "Intermediate", "Expert"};
-        int option;
-        do {
-            option = JOptionPane.showOptionDialog(null,
-                    "Beginner, Intermediate or Expert?",
-                    "Select Difficulty",
-                    JOptionPane.DEFAULT_OPTION,
-                    JOptionPane.QUESTION_MESSAGE,
-                    null, options,
-                    options[0]);
-            if (option == -1) {
-                System.out.println("You didn't choose one!");
-            } else {
-                break;
-            }
-        } while (true);
-        Difficulty difficulty = difficulties.get(option);
-        height = difficulty.getHeight();
-        width = difficulty.getWidth();
-        mineNumber = difficulty.getMineNumber();
-        remainingFlags = mineNumber;
-        flags = mineNumber;
-    }
+//    public void selectDifficulty() {
+//        Object[] options = {"Beginner", "Intermediate", "Expert"};
+//        int option;
+//        do {
+//            option = JOptionPane.showOptionDialog(null,
+//                    "Beginner, Intermediate or Expert?",
+//                    "Select Difficulty",
+//                    JOptionPane.DEFAULT_OPTION,
+//                    JOptionPane.QUESTION_MESSAGE,
+//                    null, options,
+//                    options[0]);
+//            if (option == -1) {
+//                System.out.println("You didn't choose one!");
+//            } else {
+//                break;
+//            }
+//        } while (true);
+//        Difficulty difficulty = difficulties.get(option);
+//        height = difficulty.getHeight();
+//        width = difficulty.getWidth();
+//        mineNumber = difficulty.getMineNumber();
+//        remainingFlags = mineNumber;
+//        flags = mineNumber;
+//    }
 
     private boolean checkForWin() {
         int counter = 0;
