@@ -8,12 +8,13 @@ import java.util.Arrays;
 public class MinesweeperMenu extends JFrame implements ActionListener {
     private CustomButton BeginnerButton, IntermediateButton, ExpertButton, CustomDiffButton, ExitButton;
     private static int difficultyOption;
+
     static private final ArrayList<Difficulty> difficulties = new ArrayList<>(
             Arrays.asList(new Difficulty(9, 9, 10),
                     new Difficulty(16, 16, 40),
                     new Difficulty(16, 30, 99)));
 
-    private static final int width = 1280;
+    private static final int width = 1024;
     private static final int height = 720;
     private static final int buttonWidth = 200;
     private static final int buttonHeight = 60;
@@ -126,7 +127,7 @@ public class MinesweeperMenu extends JFrame implements ActionListener {
                     boardHeight = heightText.getText().length() != 0 ? Integer.parseInt(heightText.getText()) : 0;
                     boardWidth = widthText.getText().length() != 0 ? Integer.parseInt(widthText.getText()) : 0;
                     mineNumber = mineText.getText().length() != 0 ? Integer.parseInt(mineText.getText()) : 0;
-                    if (boardHeight != 0 && boardWidth != 0 && mineNumber != 0) {
+                    if (boardHeight > 3 && boardWidth > 3 && mineNumber != 0) {
                         return new Difficulty(boardHeight, boardWidth, mineNumber);
                     }
                 } catch (NumberFormatException exc) {
