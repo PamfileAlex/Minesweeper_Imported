@@ -96,6 +96,8 @@ public class Minesweeper extends JPanel {
                 System.out.println("YOU WON");
                 removeMouseListener(mouseAdapter);
                 timer.cancel();
+                JOptionPane.showMessageDialog(null,
+                        "YOU WON");
                 repaint();
             }
         }
@@ -109,6 +111,8 @@ public class Minesweeper extends JPanel {
         if (box.hasMine()) {
             System.out.println("GAME OVER");
             showMines();
+            JOptionPane.showMessageDialog(null,
+                    "GAME OVER");
         }
         show(position.getRow(), position.getColumn());
         repaint();
@@ -190,6 +194,7 @@ public class Minesweeper extends JPanel {
         }
         removeMouseListener(mouseAdapter);
         timer.cancel();
+        repaint();
     }
 
     private void restart() {
