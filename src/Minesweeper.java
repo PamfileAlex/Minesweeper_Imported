@@ -19,7 +19,7 @@ public class Minesweeper extends JPanel {
         setDifficulty(difficultyOption);
         createMatrix();
         addMouseListener(mouseAdapter);
-        innitResetButton();
+        initResetButton();
     }
 
     public Dimension getDimensions() {
@@ -49,7 +49,7 @@ public class Minesweeper extends JPanel {
         }
     }
 
-    private void innitResetButton() {
+    private void initResetButton() {
         CustomButton reset = new CustomButton("Restart");
         reset.setBounds(width / 2 - 10, 10, 20, 10);
         reset.setFont(getFont().deriveFont(12.0f));
@@ -162,7 +162,6 @@ public class Minesweeper extends JPanel {
         for (ArrayList<Box> row : matrix) {
             for (Box box : row) {
                 if (!box.isChecked()) {
-                    //return false;
                     ++counter;
                     if (counter > remainingFlags) {
                         return false;
