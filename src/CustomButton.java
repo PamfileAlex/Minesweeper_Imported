@@ -11,7 +11,7 @@ import javax.swing.JButton;
 public class CustomButton extends JButton {
     private Color MouseHover = new Color(255, 111, 99);
     private Color MousePress = new Color(36, 168, 110);
-    private Color WarnaBackground = new Color(255, 51, 0);
+    private Color BackgroundColor = new Color(255, 51, 0);
     private boolean enter, press;
     private static final float fontSize = 18.0f;
 
@@ -74,44 +74,42 @@ public class CustomButton extends JButton {
     @Override
     protected void paintComponent(Graphics g) {
         Graphics2D gd = (Graphics2D) g.create();
-        Color warna = WarnaBackground;
+        Color background = BackgroundColor;
         Shape shape = new RoundRectangle2D.Double(0, 0, getWidth(), getHeight(), 10, 10);
         if (isEnter()) {
-            warna = MouseHover;
+            background = MouseHover;
             if (isPress()) {
-                warna = MousePress;
+                background = MousePress;
             }
         }
         gd.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
-        gd.setColor(warna);
+        gd.setColor(background);
         gd.fill(shape);
         gd.dispose();
         super.paintComponent(g);
     }
 
     public Color getWarnaBackground() {
-        return this.WarnaBackground;
+        return this.BackgroundColor;
     }
 
     public void setWarnaBackground(Color bgColor) {
-        this.WarnaBackground = bgColor;
+        this.BackgroundColor = bgColor;
     }
 
-    //Warna mouse hover Button
     public Color getMouseHover() {
         return this.MouseHover;
     }
 
-    public void setMouseHover(Color mousehover) {
-        this.MouseHover = mousehover;
+    public void setMouseHover(Color mouseHover) {
+        this.MouseHover = mouseHover;
     }
 
-    //Warna mouse press Button
     public Color getMousePress() {
         return this.MousePress;
     }
 
-    public void setMousePress(Color mousepress) {
-        this.MousePress = mousepress;
+    public void setMousePress(Color mousePress) {
+        this.MousePress = mousePress;
     }
 }
