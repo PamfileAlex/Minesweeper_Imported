@@ -6,6 +6,7 @@ import java.util.Timer;
 
 public class Minesweeper extends JPanel {
     private ArrayList<ArrayList<Box>> matrix;
+    private ArrayList<ArrayList<Boolean>> added;
     private int height;
     private int width;
     private int mineNumber;
@@ -18,6 +19,7 @@ public class Minesweeper extends JPanel {
     public Minesweeper(Difficulty difficultyOption) {
         setDifficulty(difficultyOption);
         createMatrix();
+        createAdded();
         addMouseListener(mouseAdapter);
         initResetButton();
     }
@@ -39,8 +41,7 @@ public class Minesweeper extends JPanel {
     }
 
     private void createMatrix() {
-        matrix = new ArrayList<>(width);
-        matrix.ensureCapacity(height);
+        matrix = new ArrayList<>(height);
         for (int indexRows = 0; indexRows < height; ++indexRows) {
             matrix.add(new ArrayList<>(width));
             for (int indexColumns = 0; indexColumns < width; ++indexColumns) {
@@ -293,6 +294,7 @@ public class Minesweeper extends JPanel {
                 showCheck(queue, current.getRow() + 1, current.getColumn() - 1);
             }
         }
+        resetAdded();
     }
 
     private boolean checkPosition(int row, int column) {
@@ -304,7 +306,27 @@ public class Minesweeper extends JPanel {
             return;
         }
         Box box = matrix.get(row).get(column);
-        if (!box.isVisible() && !box.hasMine())
+        if (!box.isVisible() && !box.hasMine() && !added.get(row).get(column)) {
             queue.add(new Position(row, column));
+            added.get(row).set(column, true);
+        }
+    }
+
+    private void createAdded() {
+        added = new ArrayList<>(height);
+        for (int indexRows = 0; indexRows < height; ++indexRows) {
+            added.add(new ArrayList<>(width));
+            for (int indexColumns = 0; indexColumns < width; ++indexColumns) {
+                added.get(indexRows).add(false);
+            }
+        }
+    }
+
+    private void resetAdded() {
+        for (int row = 0; row < height; ++row) {
+            for (int column = 0; column < width; ++column) {
+                added.get(row).set(column, false);
+            }
+        }
     }
 }
